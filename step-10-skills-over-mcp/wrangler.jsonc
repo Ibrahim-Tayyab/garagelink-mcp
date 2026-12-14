@@ -1,0 +1,1 @@
+{"compatibility_date":"2026-12-01","compatibility_flags":["nodejs_compat"],"kv_namespaces":[{"binding":"PLAYBOOKS","id":"3fb6bc6176c14c1480efd8c035cc1aaf"}],"main":"src/index.ts","name":"garagelink-step-10","observability":{"enabled":true},"workers_dev":true}

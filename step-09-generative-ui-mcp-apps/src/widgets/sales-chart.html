@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GarageLink Sales</title>
+<style>body{font-family:system-ui,sans-serif;margin:12px;color:#14213d}h2{font-size:16px}.bar{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13px}.fill{background:#fca311;height:18px;border-radius:3px}.m{width:70px}.v{font-variant-numeric:tabular-nums}</style></head>
+<body><h2>GarageLink Motors — Sales by month (PKR)</h2><div id="app">Loading…</div>
+<script>
+let nextId=1;const pending={};
+function send(method,params){const id=nextId++;parent.postMessage({jsonrpc:"2.0",id,method,params},"*");return new Promise(r=>pending[id]=r);}
+addEventListener("message",e=>{const m=e.data;if(!m||m.jsonrpc!=="2.0")return;
+ if(m.id&&pending[m.id]){pending[m.id](m.result);delete pending[m.id];}
+ if(m.method==="ui/notifications/tool-result")render(m.params?.structuredContent);});
+function render(d){if(!d?.months)return;const max=Math.max(...d.months.map(x=>x.revenuePkr));
+ document.getElementById("app").innerHTML=d.months.map(x=>`<div class="bar"><span class="m">${x.month}</span><div class="fill" style="width:${Math.round(x.revenuePkr/max*60)}%"></div><span class="v">${x.carsSold} cars · PKR ${(x.revenuePkr/1e6).toFixed(1)}M</span></div>`).join("");}
+send("ui/initialize",{protocolVersion:"2025-11-21",appInfo:{name:"SalesChart",version:"1.0.0"},appCapabilities:{}}).then(()=>parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized"},"*"));
+</script></body></html>

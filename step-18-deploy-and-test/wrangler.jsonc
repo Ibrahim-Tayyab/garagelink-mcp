@@ -1,0 +1,39 @@
+{
+  "name": "garagelink-step-18",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "APP_ENV": "dev",
+    "APP_VERSION": "1.0.0"
+  },
+  "env": {
+    "dev": {
+      "name": "garagelink-step-18-dev",
+      "vars": {
+        "APP_ENV": "dev",
+        "APP_VERSION": "1.0.0"
+      }
+    },
+    "staging": {
+      "name": "garagelink-step-18-staging",
+      "vars": {
+        "APP_ENV": "staging",
+        "APP_VERSION": "1.0.0"
+      }
+    },
+    "prod": {
+      "name": "garagelink-step-18-prod",
+      "vars": {
+        "APP_ENV": "prod",
+        "APP_VERSION": "1.0.0"
+      }
+    }
+  }
+}

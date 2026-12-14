@@ -1,0 +1,1 @@
+{"compatibility_date":"2026-12-01","compatibility_flags":["nodejs_compat"],"kv_namespaces":[{"binding":"TASKS","id":"cbad97fb94054906ab3a96bd597a6440"}],"main":"src/index.ts","name":"garagelink-step-14","observability":{"enabled":true},"rules":[{"fallthrough":true,"globs":["**/*.html"],"type":"Text"}],"workers_dev":true}

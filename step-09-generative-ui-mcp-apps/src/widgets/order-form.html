@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GarageLink Order</title>
+<style>body{font-family:system-ui,sans-serif;margin:12px;color:#14213d}h2{font-size:16px}.card{border:1px solid #d9dee8;border-radius:8px;padding:12px;font-size:14px}.ok{color:#137333;font-weight:600}</style></head>
+<body><h2>GarageLink Motors — Order draft</h2><div id="app">Loading…</div>
+<script>
+let nextId=1;const pending={};
+function send(method,params){const id=nextId++;parent.postMessage({jsonrpc:"2.0",id,method,params},"*");return new Promise(r=>pending[id]=r);}
+addEventListener("message",e=>{const m=e.data;if(!m||m.jsonrpc!=="2.0")return;
+ if(m.id&&pending[m.id]){pending[m.id](m.result);delete pending[m.id];}
+ if(m.method==="ui/notifications/tool-result")render(m.params?.structuredContent);});
+function render(d){if(!d)return;document.getElementById("app").innerHTML=
+ `<div class="card"><p class="ok">Draft ${d.draftId} created</p><p>${d.quantity} × ${d.itemName} for ${d.customerName}</p><p>Total: <b>PKR ${d.totalPkr.toLocaleString("en-PK")}</b> · Branch: ${d.branch}</p><p>${d.nextStep}</p></div>`;}
+send("ui/initialize",{protocolVersion:"2025-11-21",appInfo:{name:"OrderForm",version:"1.0.0"},appCapabilities:{}}).then(()=>parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized"},"*"));
+</script></body></html>

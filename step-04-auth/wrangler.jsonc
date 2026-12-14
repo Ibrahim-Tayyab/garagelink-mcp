@@ -1,0 +1,19 @@
+{
+  "name": "garagelink-step-04",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "garagelink-step-04-auth",
+      "database_id": "25a63ea0-81f0-463e-b215-d2b0b66a824b"
+    }
+  ]
+}

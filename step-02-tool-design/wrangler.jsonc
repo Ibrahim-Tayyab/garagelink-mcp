@@ -1,0 +1,18 @@
+{
+  "name": "garagelink-step-02",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "kv_namespaces": [
+    {
+      "binding": "NOTES",
+      "id": "10cc988b78ed43ecb4e322ff1e1c119d"
+    }
+  ]
+}

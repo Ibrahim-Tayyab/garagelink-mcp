@@ -1,0 +1,25 @@
+{
+  "name": "garagelink-step-21",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "garagelink-step-21",
+      "database_id": "59f5c608-db53-4011-a991-496fcaf232cc"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "CACHE",
+      "id": "16f042b16bd54cbfaecc9e6b863536da"
+    }
+  ]
+}

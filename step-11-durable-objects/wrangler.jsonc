@@ -1,0 +1,1 @@
+{"compatibility_date":"2026-12-01","compatibility_flags":["nodejs_compat"],"durable_objects":{"bindings":[{"class_name":"UserState","name":"USER_STATE"}]},"main":"src/index.ts","migrations":[{"new_sqlite_classes":["UserState"],"tag":"v1"}],"name":"garagelink-step-11","observability":{"enabled":true},"workers_dev":true}

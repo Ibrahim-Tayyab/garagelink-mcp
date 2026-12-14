@@ -1,0 +1,15 @@
+name: GarageLink step-17 CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: step-17-testing-and-observability } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - run: bash scripts/check-architecture.sh
+      - run: npm test
+      # Evals run against the deployed server (manual-pass, $0):
+      - run: MCP_URL=https://garagelink-step-17.garagelink.workers.dev/mcp npm run evals

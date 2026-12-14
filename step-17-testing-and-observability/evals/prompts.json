@@ -1,0 +1,240 @@
+[
+ {
+  "prompt": "Show cars at PECHS Karachi",
+  "tool": "list_cars",
+  "args": {
+   "branch": "PECHS Karachi"
+  },
+  "expect_contains": "PECHS Karachi"
+ },
+ {
+  "prompt": "Show cars at North Nazimabad",
+  "tool": "list_cars",
+  "args": {
+   "branch": "North Nazimabad"
+  },
+  "expect_contains": "North Nazimabad"
+ },
+ {
+  "prompt": "Show cars at DHA Karachi",
+  "tool": "list_cars",
+  "args": {
+   "branch": "DHA Karachi"
+  },
+  "expect_contains": "DHA Karachi"
+ },
+ {
+  "prompt": "Which cars are available?",
+  "tool": "list_cars",
+  "args": {
+   "status": "available"
+  },
+  "expect_contains": "available"
+ },
+ {
+  "prompt": "Which cars are sold?",
+  "tool": "list_cars",
+  "args": {
+   "status": "sold"
+  },
+  "expect_contains": "sold"
+ },
+ {
+  "prompt": "Which cars are reserved?",
+  "tool": "list_cars",
+  "args": {
+   "status": "reserved"
+  },
+  "expect_contains": "reserved"
+ },
+ {
+  "prompt": "Cars under PKR 4,000,000",
+  "tool": "list_cars",
+  "args": {
+   "max_price_pkr": 4000000
+  },
+  "expect_contains": "count"
+ },
+ {
+  "prompt": "Cars under PKR 5,000,000",
+  "tool": "list_cars",
+  "args": {
+   "max_price_pkr": 5000000
+  },
+  "expect_contains": "count"
+ },
+ {
+  "prompt": "Cars under PKR 8,000,000",
+  "tool": "list_cars",
+  "args": {
+   "max_price_pkr": 8000000
+  },
+  "expect_contains": "count"
+ },
+ {
+  "prompt": "Cars under PKR 10,000,000",
+  "tool": "list_cars",
+  "args": {
+   "max_price_pkr": 10000000
+  },
+  "expect_contains": "count"
+ },
+ {
+  "prompt": "Cars under PKR 20,000,000",
+  "tool": "list_cars",
+  "args": {
+   "max_price_pkr": 20000000
+  },
+  "expect_contains": "count"
+ },
+ {
+  "prompt": "List all cars",
+  "tool": "list_cars",
+  "args": {},
+  "expect_contains": "Corolla"
+ },
+ {
+  "prompt": "Details of car-001",
+  "tool": "get_car",
+  "args": {
+   "id": "car-001"
+  },
+  "expect_contains": "car-001"
+ },
+ {
+  "prompt": "Details of car-002",
+  "tool": "get_car",
+  "args": {
+   "id": "car-002"
+  },
+  "expect_contains": "car-002"
+ },
+ {
+  "prompt": "Details of car-003",
+  "tool": "get_car",
+  "args": {
+   "id": "car-003"
+  },
+  "expect_contains": "car-003"
+ },
+ {
+  "prompt": "Details of car-004",
+  "tool": "get_car",
+  "args": {
+   "id": "car-004"
+  },
+  "expect_contains": "car-004"
+ },
+ {
+  "prompt": "Details of car-005",
+  "tool": "get_car",
+  "args": {
+   "id": "car-005"
+  },
+  "expect_contains": "car-005"
+ },
+ {
+  "prompt": "Details of car-006",
+  "tool": "get_car",
+  "args": {
+   "id": "car-006"
+  },
+  "expect_contains": "car-006"
+ },
+ {
+  "prompt": "Details of a missing car",
+  "tool": "get_car",
+  "args": {
+   "id": "car-999"
+  },
+  "expect_contains": "not found"
+ },
+ {
+  "prompt": "Sales in 2026-10",
+  "tool": "sales_summary",
+  "args": {
+   "month": "2026-10"
+  },
+  "expect_contains": "2026-10"
+ },
+ {
+  "prompt": "Sales in 2026-11",
+  "tool": "sales_summary",
+  "args": {
+   "month": "2026-11"
+  },
+  "expect_contains": "2026-11"
+ },
+ {
+  "prompt": "Sales in 2026-12",
+  "tool": "sales_summary",
+  "args": {
+   "month": "2026-12"
+  },
+  "expect_contains": "2026-12"
+ },
+ {
+  "prompt": "Total sales all months",
+  "tool": "sales_summary",
+  "args": {},
+  "expect_contains": "total_revenue_pkr"
+ },
+ {
+  "prompt": "Available cars at PECHS",
+  "tool": "list_cars",
+  "args": {
+   "branch": "PECHS Karachi",
+   "status": "available"
+  },
+  "expect_contains": "Civic"
+ },
+ {
+  "prompt": "Available cars under 5 million",
+  "tool": "list_cars",
+  "args": {
+   "status": "available",
+   "max_price_pkr": 5000000
+  },
+  "expect_contains": "Picanto"
+ },
+ {
+  "prompt": "How many units sold in Nov?",
+  "tool": "sales_summary",
+  "args": {
+   "month": "2026-11"
+  },
+  "expect_contains": "total_units"
+ },
+ {
+  "prompt": "Reserved cars",
+  "tool": "list_cars",
+  "args": {
+   "status": "reserved"
+  },
+  "expect_contains": "Swift"
+ },
+ {
+  "prompt": "Fortuner details",
+  "tool": "get_car",
+  "args": {
+   "id": "car-006"
+  },
+  "expect_contains": "Fortuner"
+ },
+ {
+  "prompt": "December revenue",
+  "tool": "sales_summary",
+  "args": {
+   "month": "2026-12"
+  },
+  "expect_contains": "42300000"
+ },
+ {
+  "prompt": "October units",
+  "tool": "sales_summary",
+  "args": {
+   "month": "2026-10"
+  },
+  "expect_contains": "14"
+ }
+]

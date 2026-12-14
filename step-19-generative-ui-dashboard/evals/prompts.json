@@ -1,0 +1,134 @@
+[
+ {
+  "prompt": "Show KPIs",
+  "tool": "dashboard_kpis",
+  "args": {},
+  "expect_contains": "cars_in_stock"
+ },
+ {
+  "prompt": "How many leads open?",
+  "tool": "dashboard_kpis",
+  "args": {},
+  "expect_contains": "open_leads"
+ },
+ {
+  "prompt": "Inventory table",
+  "tool": "inventory_table",
+  "args": {},
+  "expect_contains": "Corolla"
+ },
+ {
+  "prompt": "PECHS inventory",
+  "tool": "inventory_table",
+  "args": {
+   "branch": "PECHS Karachi"
+  },
+  "expect_contains": "Civic"
+ },
+ {
+  "prompt": "North Nazimabad inventory",
+  "tool": "inventory_table",
+  "args": {
+   "branch": "North Nazimabad"
+  },
+  "expect_contains": "Swift"
+ },
+ {
+  "prompt": "DHA inventory",
+  "tool": "inventory_table",
+  "args": {
+   "branch": "DHA Karachi"
+  },
+  "expect_contains": "Fortuner"
+ },
+ {
+  "prompt": "Sales chart",
+  "tool": "sales_chart",
+  "args": {},
+  "expect_contains": "2026-11"
+ },
+ {
+  "prompt": "Monthly revenue trend",
+  "tool": "sales_chart",
+  "args": {},
+  "expect_contains": "revenue_pkr"
+ },
+ {
+  "prompt": "New lead form",
+  "tool": "lead_form",
+  "args": {},
+  "expect_contains": "recorded"
+ },
+ {
+  "prompt": "Record a lead",
+  "tool": "lead_form",
+  "args": {
+   "name": "Test Lead",
+   "phone": "0300-0000000",
+   "model": "Honda Civic RS"
+  },
+  "expect_contains": "recorded"
+ },
+ {
+  "prompt": "Monthly report",
+  "tool": "monthly_report",
+  "args": {},
+  "expect_contains": "2026-12"
+ },
+ {
+  "prompt": "Report units",
+  "tool": "monthly_report",
+  "args": {},
+  "expect_contains": "units_sold_this_month"
+ },
+ {
+  "prompt": "Stock count",
+  "tool": "dashboard_kpis",
+  "args": {},
+  "expect_contains": "42"
+ },
+ {
+  "prompt": "Parts SKUs",
+  "tool": "dashboard_kpis",
+  "args": {},
+  "expect_contains": "parts_skus"
+ },
+ {
+  "prompt": "Test drives booked",
+  "tool": "dashboard_kpis",
+  "args": {},
+  "expect_contains": "test_drives_booked"
+ },
+ {
+  "prompt": "All inventory prices",
+  "tool": "inventory_table",
+  "args": {},
+  "expect_contains": "price_pkr"
+ },
+ {
+  "prompt": "August sales",
+  "tool": "sales_chart",
+  "args": {},
+  "expect_contains": "2026-08"
+ },
+ {
+  "prompt": "Lead without phone",
+  "tool": "lead_form",
+  "args": {
+   "name": "Only Name"
+  },
+  "expect_contains": "hint"
+ },
+ {
+  "prompt": "KPI widget html",
+  "tool": "dashboard_kpis",
+  "args": {},
+  "expect_contains": "ui://garage/kpi-card"
+ },
+ {
+  "prompt": "Report widget html",
+  "tool": "monthly_report",
+  "args": {},
+  "expect_contains": "ui://garage/monthly-report"
+ }
+]

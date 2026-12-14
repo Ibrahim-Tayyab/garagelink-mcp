@@ -1,0 +1,196 @@
+[
+ {
+  "prompt": "Dashboard",
+  "tool": "dashboard",
+  "args": {},
+  "expect_contains": "cars_available"
+ },
+ {
+  "prompt": "List cars",
+  "tool": "list_cars",
+  "args": {},
+  "expect_contains": "Corolla"
+ },
+ {
+  "prompt": "Available cars",
+  "tool": "list_cars",
+  "args": {
+   "status": "available"
+  },
+  "expect_contains": "available"
+ },
+ {
+  "prompt": "Sold cars",
+  "tool": "list_cars",
+  "args": {
+   "status": "sold"
+  },
+  "expect_contains": "Tucson"
+ },
+ {
+  "prompt": "Reserved cars",
+  "tool": "list_cars",
+  "args": {
+   "status": "reserved"
+  },
+  "expect_contains": "reserved"
+ },
+ {
+  "prompt": "Search Corolla",
+  "tool": "search_inventory",
+  "args": {
+   "query": "corolla"
+  },
+  "expect_contains": "Corolla"
+ },
+ {
+  "prompt": "Search hybrid",
+  "tool": "search_inventory",
+  "args": {
+   "query": "hybrid"
+  },
+  "expect_contains": "Hybrid"
+ },
+ {
+  "prompt": "Search brake parts",
+  "tool": "search_inventory",
+  "args": {
+   "query": "brake",
+   "kind": "part"
+  },
+  "expect_contains": "Brake"
+ },
+ {
+  "prompt": "Search diesel",
+  "tool": "search_inventory",
+  "args": {
+   "query": "diesel",
+   "kind": "car"
+  },
+  "expect_contains": "Diesel"
+ },
+ {
+  "prompt": "Search tyres under 30000",
+  "tool": "search_inventory",
+  "args": {
+   "query": "tyre",
+   "kind": "part",
+   "max_price_pkr": 30000
+  },
+  "expect_contains": "Tyre"
+ },
+ {
+  "prompt": "Get car-001",
+  "tool": "get_car",
+  "args": {
+   "id": "car-001"
+  },
+  "expect_contains": "Altis"
+ },
+ {
+  "prompt": "Get missing car",
+  "tool": "get_car",
+  "args": {
+   "id": "car-999"
+  },
+  "expect_contains": "not found"
+ },
+ {
+  "prompt": "List parts",
+  "tool": "list_parts",
+  "args": {},
+  "expect_contains": "Brake pads"
+ },
+ {
+  "prompt": "Low stock parts",
+  "tool": "list_parts",
+  "args": {
+   "low_stock_only": true
+  },
+  "expect_contains": "count"
+ },
+ {
+  "prompt": "List orders",
+  "tool": "list_orders",
+  "args": {},
+  "expect_contains": "ord-seed"
+ },
+ {
+  "prompt": "Sales by branch",
+  "tool": "sales_summary",
+  "args": {},
+  "expect_contains": "revenue_pkr"
+ },
+ {
+  "prompt": "Service reminders",
+  "tool": "service_reminders",
+  "args": {},
+  "expect_contains": "reminders"
+ },
+ {
+  "prompt": "Reminders due before Jan",
+  "tool": "service_reminders",
+  "args": {
+   "due_before": "2027-01-01"
+  },
+  "expect_contains": "due_date"
+ },
+ {
+  "prompt": "Search Suzuki",
+  "tool": "search_inventory",
+  "args": {
+   "query": "suzuki",
+   "kind": "car"
+  },
+  "expect_contains": "Suzuki"
+ },
+ {
+  "prompt": "Search battery",
+  "tool": "search_inventory",
+  "args": {
+   "query": "battery",
+   "kind": "part"
+  },
+  "expect_contains": "Battery"
+ },
+ {
+  "prompt": "Cars limit 5",
+  "tool": "list_cars",
+  "args": {
+   "limit": 5
+  },
+  "expect_contains": "count"
+ },
+ {
+  "prompt": "Dashboard revenue",
+  "tool": "dashboard",
+  "args": {},
+  "expect_contains": "revenue_pkr"
+ },
+ {
+  "prompt": "Search automatic white",
+  "tool": "search_inventory",
+  "args": {
+   "query": "white",
+   "kind": "car"
+  },
+  "expect_contains": "White"
+ },
+ {
+  "prompt": "Audit log denied for sales role",
+  "tool": "audit_log",
+  "args": {},
+  "expect_contains": "manager"
+ },
+ {
+  "prompt": "Book test drive on sold car fails",
+  "tool": "book_test_drive",
+  "args": {
+   "car_id": "car-005",
+   "customer_name": "Eval",
+   "phone": "0300-0000000",
+   "when_iso": "2026-12-20T11:00:00+05:00"
+  },
+  "expect_contains": "sold"
+ }
+]

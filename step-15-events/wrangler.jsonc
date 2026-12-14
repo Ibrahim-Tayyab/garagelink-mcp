@@ -1,0 +1,48 @@
+{
+  "name": "garagelink-step-15",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "garagelink-step-15-events",
+      "database_id": "cbb253ea-0777-4339-8995-ff94ef9468da"
+    }
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "WEBHOOKS",
+      "id": "287357297b73427dbe7789202fe731f3"
+    }
+  ],
+  "queues": {
+    "producers": [
+      {
+        "binding": "EVENTS_QUEUE",
+        "queue": "garagelink-step-15-events"
+      }
+    ],
+    "consumers": [
+      {
+        "queue": "garagelink-step-15-events",
+        "max_batch_size": 10,
+        "max_batch_timeout": 5
+      }
+    ]
+  },
+  "triggers": {
+    "crons": [
+      "*/5 * * * *"
+    ]
+  },
+  "vars": {
+    "SALES_THRESHOLD_PKR": "5000000"
+  }
+}

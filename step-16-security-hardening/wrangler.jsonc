@@ -1,0 +1,22 @@
+{
+  "name": "garagelink-step-16",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "garagelink-step-16-audit",
+      "database_id": "f6880e02-c196-4ba1-a915-5a600863c396"
+    }
+  ],
+  "vars": {
+    "RATE_LIMIT_PER_MIN": "120"
+  }
+}

@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>GarageLink Cars</title>
+<style>body{font-family:system-ui,sans-serif;margin:12px;color:#14213d}h2{font-size:16px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d9dee8;padding:6px 8px;text-align:left;font-size:13px}th{background:#14213d;color:#fff}.price{text-align:right;font-variant-numeric:tabular-nums}</style></head>
+<body><h2>GarageLink Motors — Cars in stock (Karachi)</h2><div id="app">Loading…</div>
+<script>
+// Minimal MCP Apps bridge: initialize, then render structuredContent from tool result.
+let nextId=1;const pending={};
+function send(method,params){const id=nextId++;parent.postMessage({jsonrpc:"2.0",id,method,params},"*");return new Promise(r=>pending[id]=r);}
+addEventListener("message",e=>{const m=e.data;if(!m||m.jsonrpc!=="2.0")return;
+ if(m.id&&pending[m.id]){pending[m.id](m.result);delete pending[m.id];}
+ if(m.method==="ui/notifications/tool-result")render(m.params?.structuredContent);});
+function render(d){if(!d?.cars)return;const rows=d.cars.map(c=>`<tr><td>${c.name}</td><td>${c.year}</td><td>${c.branch}</td><td>${c.fuel}</td><td class="price">PKR ${c.pricePkr.toLocaleString("en-PK")}</td></tr>`).join("");
+ document.getElementById("app").innerHTML=`<table><tr><th>Car</th><th>Year</th><th>Branch</th><th>Fuel</th><th>Price</th></tr>${rows}</table>`;}
+send("ui/initialize",{protocolVersion:"2025-11-21",appInfo:{name:"CarsTable",version:"1.0.0"},appCapabilities:{}}).then(()=>parent.postMessage({jsonrpc:"2.0",method:"ui/notifications/initialized"},"*"));
+</script></body></html>

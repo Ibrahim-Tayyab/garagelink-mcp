@@ -1,0 +1,1 @@
+{"compatibility_date":"2026-12-01","compatibility_flags":["nodejs_compat"],"main":"src/index.ts","name":"garagelink-step-13","observability":{"enabled":true},"workers_dev":true,"workflows":[{"binding":"SALES_REPORT","class_name":"SalesReportWorkflow","name":"generate-sales-report"}]}

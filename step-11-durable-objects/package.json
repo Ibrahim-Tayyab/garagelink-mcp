@@ -1,0 +1,1 @@
+{"dependencies":{"@modelcontextprotocol/sdk":"^1.32.2","zod":"^4.6.7"},"devDependencies":{"typescript":"^5.7.0","vitest":"^3.0.0","wrangler":"^4.173.1"},"name":"garagelink-step-11-durable-objects","private":true,"scripts":{"deploy":"wrangler deploy","dev":"wrangler dev","test":"vitest run"},"type":"module","version":"1.0.0"}

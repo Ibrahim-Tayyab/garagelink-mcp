@@ -1,0 +1,1 @@
+{"ai":{"binding":"AI"},"compatibility_date":"2026-12-01","compatibility_flags":["nodejs_compat"],"main":"src/index.ts","name":"garagelink-step-08","observability":{"enabled":true},"workers_dev":true}
