@@ -1,0 +1,18 @@
+{
+  "name": "garagelink-step-06",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "84d8bea4c8cc459684b63a39c9e7a749"
+    }
+  ]
+}
